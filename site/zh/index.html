@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ilmodo — 休斯顿上门面部护理</title>
+<meta name="description" content="Ilmodo 是休斯顿的上门面部护理工作室。从容不迫，60 至 120 分钟，由您当天的肌肤状态决定。我们上门服务。">
+<meta property="og:title" content="Ilmodo — 休斯顿上门面部护理">
+<meta property="og:description" content="悠然护肤。我们上门服务。">
+<meta property="og:type" content="website">
+<link rel="alternate" hreflang="en" href="https://ilmodobeauty.com/">
+<link rel="alternate" hreflang="zh-Hans" href="https://ilmodobeauty.com/zh/">
+<link rel="alternate" hreflang="x-default" href="https://ilmodobeauty.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#B0132B;
+  --red-deep:#7C0C1E;
+  --red-soft:rgba(176,19,43,.30);
+  --bone:#F4F1EC;
+  --bone-2:#EAE6DF;
+  --ink:#1E1A17;
+  --rule:rgba(30,26,23,.16);
+  --pad:clamp(20px,5vw,84px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bone);color:var(--ink);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC','Helvetica Neue',Arial,sans-serif;
+  font-weight:300;line-height:1.55;letter-spacing:.005em;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.serif{font-family:'Cormorant Garamond','Noto Serif SC',Georgia,serif}
+
+/* ---------- header ---------- */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  gap:16px;padding:14px var(--pad);
+  background:rgba(244,241,236,.86);backdrop-filter:saturate(140%) blur(14px);
+  border-bottom:1px solid rgba(30,26,23,.07);
+}
+nav.left{display:flex;gap:clamp(14px,2vw,30px);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+nav.left a{position:relative;padding-bottom:2px}
+nav.left a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--red);transition:width .35s cubic-bezier(.2,.7,.3,1)}
+nav.left a:hover::after{width:100%}
+.mark{
+  display:block;background:var(--red);color:#fff;padding:9px 20px 8px;text-align:center;line-height:1;
+}
+.mark .m1{font-family:'Cormorant Garamond','Noto Serif SC',serif;font-size:20px;letter-spacing:.30em;font-weight:400;padding-left:.30em}
+.mark .m2{font-size:8px;letter-spacing:.34em;margin-top:5px;font-weight:400;padding-left:.34em;opacity:.92}
+.right{display:flex;justify-content:flex-end;align-items:center;gap:14px}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:8px 4px;flex-direction:column;gap:5px;width:34px}
+.burger span{display:block;height:1.5px;background:var(--red);width:24px;transition:transform .3s,opacity .25s}
+.burger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.mobilemenu{
+  position:fixed;inset:0;z-index:70;background:var(--bone);
+  display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 var(--pad);
+  opacity:0;pointer-events:none;transform:translateY(-12px);
+  transition:opacity .3s ease,transform .35s cubic-bezier(.2,.7,.3,1);
+}
+.mobilemenu.open{opacity:1;pointer-events:auto;transform:none}
+.mobilemenu a{
+  font-family:'Cormorant Garamond','Noto Serif SC',serif;font-size:clamp(30px,9vw,44px);
+  color:var(--red);line-height:1.25;padding:5px 0;
+}
+.mobilemenu a.mm-em{font-style:italic;border-bottom:1px solid var(--red);align-self:flex-start;margin-top:6px}
+.mobilemenu a.mm-book{
+  font-family:'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;font-size:13px;align-self:flex-start;
+  margin-top:26px;color:#fff;padding:14px 26px;
+}
+.mm-close{
+  position:absolute;top:14px;right:calc(var(--pad) - 6px);background:none;border:0;
+  color:var(--red);font-size:40px;line-height:1;cursor:pointer;padding:4px 10px;font-family:inherit;
+}
+.btn{
+  display:inline-block;background:var(--red);color:#fff;font-size:12.5px;letter-spacing:.14em;
+  text-transform:uppercase;padding:12px 22px;border:1px solid var(--red);
+  transition:background .3s ease,color .3s ease;white-space:nowrap;cursor:pointer;
+}
+.btn:hover{background:transparent;color:var(--red)}
+.btn.ghost{background:transparent;color:var(--red)}
+.btn.ghost:hover{background:var(--red);color:#fff}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;padding:clamp(96px,13vh,150px) 0 clamp(40px,6vh,90px);overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.hero-photo{
+  position:absolute;right:0;top:34%;width:44%;height:66%;
+  background:#C9B7AB center/cover no-repeat;
+}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-inner{position:relative;z-index:2;padding:0 var(--pad);mix-blend-mode:multiply}
+.hero-mail{font-family:'Cormorant Garamond','Noto Serif SC',serif;font-style:italic;font-size:clamp(19px,2.1vw,30px);color:var(--red);margin-bottom:clamp(14px,3vh,44px)}
+.hero-type{font-family:'Cormorant Garamond','Noto Serif SC',serif;color:var(--red);line-height:.80;letter-spacing:-.015em;font-weight:400}
+.hero-type .l1{display:block;font-size:clamp(64px,15.1vw,260px);white-space:nowrap}
+.hero-type .l2{display:block;font-size:clamp(64px,15.1vw,260px);white-space:nowrap;margin-top:.04em}
+.hero-type .ghost{color:var(--red-soft)}
+.hero-sub{
+  position:relative;z-index:2;padding:clamp(26px,5vh,64px) var(--pad) 0;
+  max-width:640px;font-size:clamp(15px,1.15vw,18px);color:var(--ink);
+}
+.hero-cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+
+/* ---------- generic section ---------- */
+section{padding:clamp(70px,11vh,150px) var(--pad);position:relative;scroll-margin-top:92px}
+.alt{background:var(--bone-2)}
+.eyebrow{
+  font-family:'Cormorant Garamond','Noto Serif SC',serif;font-style:italic;font-size:clamp(24px,2.6vw,38px);
+  color:var(--red);border-bottom:1px solid var(--red);display:inline-block;padding-bottom:4px;margin-bottom:clamp(34px,6vh,72px);
+}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,90px);align-items:start}
+.two.mid{align-items:center}
+.lede{font-size:clamp(19px,1.9vw,27px);line-height:1.4;font-weight:300;letter-spacing:-.01em}
+.body p{font-size:clamp(15px,1.12vw,18px);line-height:1.62}
+.body p + p{margin-top:1.1em}
+.em{color:var(--red)}
+.it{font-family:'Cormorant Garamond','Noto Serif SC',serif;font-style:italic;font-size:1.16em}
+
+/* story */
+.story-name{font-size:clamp(30px,3.6vw,54px);letter-spacing:.02em;color:var(--red);font-weight:300;margin-top:26px;line-height:1}
+.story-role{font-family:'Cormorant Garamond','Noto Serif SC',serif;font-style:italic;font-size:clamp(19px,1.9vw,28px);color:var(--red);margin-top:8px}
+.frame{background:#C9B7AB;aspect-ratio:4/5;overflow:hidden;max-width:520px;margin-left:auto}
+.frame img{width:100%;height:100%;object-fit:cover}
+
+/* services */
+.svc-head{font-family:'Cormorant Garamond','Noto Serif SC',serif;font-size:clamp(34px,4vw,58px);color:var(--ink);font-weight:400;margin-bottom:26px}
+.svc-claim{font-size:clamp(24px,3vw,44px);line-height:1.12;font-weight:300;letter-spacing:-.02em}
+.acc{border-top:1px solid var(--rule)}
+.acc-item{border-bottom:1px solid var(--rule)}
+.acc-btn{
+  width:100%;background:none;border:0;text-align:left;cursor:pointer;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:20px;
+  padding:24px 0;font-family:inherit;font-size:clamp(18px,1.5vw,23px);font-weight:300;letter-spacing:-.01em;
+}
+.acc-btn .chev{flex:0 0 auto;width:15px;height:15px;border-right:1.4px solid var(--ink);border-bottom:1.4px solid var(--ink);transform:rotate(45deg) translate(-4px,-4px);transition:transform .35s ease}
+.acc-item.open .acc-btn .chev{transform:rotate(-135deg) translate(-3px,-3px)}
+.acc-panel{overflow:hidden;max-height:0;transition:max-height .45s cubic-bezier(.2,.7,.3,1)}
+.acc-panel-in{padding:0 0 28px}
+.price{font-weight:500;font-size:15.5px;letter-spacing:.02em;color:var(--ink)}
+.acc-panel p{font-size:15.5px;line-height:1.62;margin-top:12px;max-width:52ch}
+.acc-note{margin-top:14px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--red)}
+
+/* method / modalities */
+.mod-list{display:grid;gap:0;border-top:1px solid rgba(176,19,43,.5)}
+.mod{
+  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,4vw,60px);
+  align-items:start;padding:clamp(22px,3.4vh,40px) 0;border-bottom:1px solid rgba(176,19,43,.5);
+}
+.mod h3{
+  font-size:clamp(26px,4.1vw,64px);line-height:.98;font-weight:400;letter-spacing:-.025em;color:var(--red);
+  text-transform:uppercase;font-family:'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;
+}
+.mod h3 small{display:block;font-family:'Cormorant Garamond','Noto Serif SC',serif;font-style:italic;text-transform:none;font-size:clamp(15px,.36em,26px);letter-spacing:0;margin-top:.3em;opacity:.85}
+.mod p{font-size:clamp(14.5px,1.05vw,17px);line-height:1.6;padding-top:.5em}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(22px,3vw,52px)}
+@media (max-width:1280px){.steps{grid-template-columns:repeat(2,1fr);row-gap:clamp(34px,5vh,56px)}}
+.step .num{font-family:'Cormorant Garamond','Noto Serif SC',serif;font-size:clamp(46px,5.4vw,86px);color:var(--red-soft);line-height:.9}
+.step h3{font-size:clamp(18px,1.5vw,24px);font-weight:400;margin:10px 0 12px;letter-spacing:-.01em}
+.step p{font-size:15.5px;line-height:1.6}
+
+/* area */
+.area-big{font-family:'Cormorant Garamond','Noto Serif SC',serif;font-size:clamp(40px,7.4vw,124px);line-height:.94;color:var(--red);font-weight:400;letter-spacing:-.02em}
+.area-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:26px;margin-top:clamp(34px,5vh,60px);border-top:1px solid var(--rule);padding-top:30px}
+.area-grid h4{font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--red);font-weight:500;margin-bottom:8px}
+.area-grid p{font-size:15.5px;line-height:1.55}
+table.fees{border-collapse:collapse;width:100%;max-width:320px;font-size:15.5px}
+table.fees td{padding:7px 0;border-bottom:1px solid rgba(176,19,43,.25)}
+table.fees td:last-child{text-align:right;color:var(--red);white-space:nowrap;padding-left:14px}
+table.fees tr:last-child td{border-bottom:0}
+
+/* faq */
+.faq{max-width:900px;margin:0 auto}
+.collab{padding:22px 0;border-bottom:1px solid var(--rule)}
+.collab:first-child{padding-top:0}
+.collab h4{font-size:clamp(18px,1.5vw,23px);font-weight:400;letter-spacing:-.01em;color:var(--red);margin-bottom:8px}
+.collab p{font-size:15.5px;line-height:1.6}
+
+/* footer */
+footer{background:var(--red);color:var(--bone);padding:clamp(56px,9vh,110px) var(--pad) 40px}
+footer a{transition:opacity .25s ease}
+footer a:hover{opacity:.65}
+.foot-top{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(30px,5vw,80px);align-items:start}
+.foot-word{font-family:'Cormorant Garamond','Noto Serif SC',serif;font-size:clamp(52px,10.5vw,180px);line-height:.86;letter-spacing:.02em;font-weight:400}
+.foot-mail{font-family:'Cormorant Garamond','Noto Serif SC',serif;font-style:italic;font-size:clamp(20px,2.2vw,34px);margin-top:14px;display:inline-block;border-bottom:1px solid rgba(244,241,236,.5)}
+.foot-tel{display:table;margin-top:10px}
+.foot-links{display:flex;flex-direction:column;gap:10px;font-size:15px;letter-spacing:.04em;margin-top:10px}
+.foot-bottom{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:clamp(44px,7vh,90px);padding-top:20px;border-top:1px solid rgba(244,241,236,.28);font-size:12px;letter-spacing:.09em;text-transform:uppercase;opacity:.82}
+
+/* sticky mobile book bar */
+.bookbar{display:none}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .two,.steps{grid-template-columns:1fr}
+  .mod{grid-template-columns:1fr;gap:8px}
+  .foot-top{grid-template-columns:1fr}
+  .hero{min-height:auto;display:flex;flex-direction:column}
+  .hero-inner{mix-blend-mode:normal;order:1}
+  .hero-photo{position:relative;order:2;right:auto;top:auto;width:100%;height:auto;aspect-ratio:11/12;margin-top:30px}
+  .hero-sub{order:3}
+  .hero-type .l1,.hero-type .l2{white-space:normal;font-size:clamp(46px,13.6vw,104px)}
+  .hero-type .ghost{display:block;color:rgba(176,19,43,.42)}
+  .story-photo{order:-1;margin-bottom:26px}
+  .frame{margin-left:0;max-width:none}
+}
+@media (max-width:760px){
+  header{grid-template-columns:auto 1fr;gap:10px;padding:10px var(--pad)}
+  nav.left{display:none}
+  .mark{justify-self:start}
+  .right{justify-self:end}
+  .right .btn{padding:10px 14px;font-size:11px;letter-spacing:.1em}
+  .burger{display:flex}
+  .bookbar{
+    display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;
+    background:var(--red);color:#fff;text-align:center;padding:15px;
+    font-size:13px;letter-spacing:.16em;text-transform:uppercase;
+  }
+  body{padding-bottom:52px}
+  .hero{padding-top:92px}
+}
+
+/* gift cards */
+.gift-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:28px}
+.gift-card{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1.586/1;padding:16px 18px;background:var(--red);color:var(--bone);border-radius:7px;text-decoration:none;box-shadow:0 1px 0 rgba(0,0,0,.04);transition:transform .25s ease,box-shadow .25s ease}
+.gift-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(124,12,30,.22)}
+.gc-mark{font-family:'Cormorant Garamond','Noto Serif SC',serif;font-size:13px;letter-spacing:.32em}
+.gc-amt{font-family:'Cormorant Garamond','Noto Serif SC',serif;font-size:clamp(30px,2.7vw,42px);line-height:1;font-weight:400}
+.gc-what{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;margin-top:7px;opacity:.92}
+.gift-note{opacity:.78}
+@media (max-width:760px){.gift-grid{grid-template-columns:1fr;gap:12px}.gift-card{aspect-ratio:auto;min-height:118px;padding:16px 18px}}
+
+/* nav fit: 6 links */
+@media (max-width:1399px){nav.left{gap:16px;font-size:12px}}
+@media (max-width:1240px){nav.left{display:none}.burger{display:flex}}
+
+/* language switch */
+.lang{display:flex;align-items:center;gap:7px;font-family:'Inter',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:12px;letter-spacing:.08em;white-space:nowrap;line-height:1}
+.lang a{color:rgba(30,26,23,.52);padding:6px 0;text-decoration:none;transition:color .2s}
+.lang a:hover{color:var(--red)}
+.lang a[aria-current]{color:var(--red);font-weight:500}
+.lang .sep{color:rgba(30,26,23,.3)}
+.mobilemenu .mm-lang{margin-top:24px;font-size:15px;gap:10px}
+.mobilemenu .mm-lang a{font-family:'Inter',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:15px;line-height:1;padding:8px 0;color:rgba(30,26,23,.52)}
+.mobilemenu .mm-lang a[aria-current]{color:var(--red)}
+@media (max-width:760px){.right{gap:12px}.lang{font-size:11.5px;gap:5px}}
+@media (max-width:374px){.right .btn.book{display:none}}
+
+/* Chinese typography */
+body{line-height:1.75;letter-spacing:.02em}
+.eyebrow,.story-role,.mobilemenu a.mm-em,.mod h3 small,.it,legend{font-style:normal}
+.hero-type{line-height:1.08;letter-spacing:.04em}
+.lede{line-height:1.6}
+.svc-claim{line-height:1.45;letter-spacing:0}
+.body p,.acc-panel p,.step p,.mod p,.collab p,.area-grid p,.ref-steps li,.ref-terms td{line-height:1.85}
+.mod h3{line-height:1.2;letter-spacing:.02em}
+.area-big{line-height:1.22;letter-spacing:.02em}
+h1,.ref-h1{line-height:1.15;letter-spacing:.02em}
+.mobilemenu a{line-height:1.5}
+.acc-btn{letter-spacing:.01em}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="left">
+    <a href="#story">关于我们</a>
+    <a href="#services">服务</a>
+    <a href="#method">护理之道</a>
+    <a href="#faq">常见问题</a>
+    <a href='/zh/skin-profile'>皮肤问卷</a>
+    <a href='/zh/referrals'>好友推荐</a>
+  </nav>
+  <a href="#top" class="mark" aria-label="Ilmodo 首页">
+    <div class="m1">ILMODO</div>
+    <div class="m2">MOBILE FACIALS</div>
+  </a>
+  <div class="right">
+    <div class="lang" role="group" aria-label="Language / 语言"><a href="/" lang="en" hreflang="en" data-setlang="en">EN</a><span class="sep" aria-hidden="true">|</span><a href="/zh/" lang="zh-Hans" hreflang="zh-Hans" data-setlang="zh" aria-current="true">中文</a></div>
+    <a class="btn book" href="#book">立即预约</a>
+    <button class="burger" id="burger" aria-label="打开菜单" aria-expanded="false" aria-controls="mobilemenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<nav class="mobilemenu" id="mobilemenu" aria-hidden="true">
+  <button class="mm-close" id="mm-close" aria-label="关闭菜单">&times;</button>
+  <a href="#story">关于我们</a>
+  <a href="#services">服务</a>
+  <a href="#gift">礼品卡</a>
+  <a href="#method">护理之道</a>
+  <a href="#area">服务范围</a>
+  <a href="#collaborate">合作</a>
+  <a href="#faq">常见问题</a>
+  <a class='mm-em' href='/zh/skin-profile'>皮肤问卷</a>
+  <a href='/zh/referrals'>好友推荐</a>
+  <a class="btn book mm-book" href="#book">立即预约</a>
+  <div class="lang mm-lang" role="group" aria-label="Language / 语言"><a href="/" lang="en" hreflang="en" data-setlang="en">EN</a><span class="sep" aria-hidden="true">|</span><a href="/zh/" lang="zh-Hans" hreflang="zh-Hans" data-setlang="zh" aria-current="true">中文</a></div>
+</nav>
+
+<a class="bookbar book" href="#book">立即预约</a>
+
+<!-- ============ HERO ============ -->
+<div class="hero" id="top">
+  <div class="hero-photo"><img src="/assets/hero.jpg" alt="Ilmodo 上门面部护理工作室"></div>
+  <div class="hero-inner">
+    <div class="hero-mail"><a class="mail-link" href="mailto:rubywei@ilmodobeauty.com">rubywei@ilmodobeauty.com</a></div>
+    <div class="hero-type">
+      <span class="l1">悠然</span>
+      <span class="l2">护肤 <span class="ghost">il modo</span></span>
+    </div>
+  </div>
+  <div class="hero-sub">
+    <p>休斯顿的上门面部护理工作室。我们上门服务，给予您的肌肤当天恰好所需的时间——60 至 120 分钟。也欢迎您前来我们的私人工作室，仅限线上提前预约。</p>
+    <div class="hero-cta">
+      <a class="btn book" href="#book">立即预约</a>
+      <a class="btn ghost" href="#services">查看服务</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ STORY ============ -->
+<section id="story" class="rv">
+  <div class="two mid">
+    <div class="body">
+      <span class="eyebrow serif" style="margin-bottom:clamp(22px,3.4vh,38px)">我们的理念</span>
+      <p class="lede">致每一位总说“等忙完这阵子再说”的您。</p>
+      <p style="margin-top:1.4em">Ilmodo 是一家<span class="it em">上门面部护理工作室</span>。我们只相信一件事：属于您的时间，可以悠然地找回来。<span class="em">我们上门服务，给予您的肌肤当天恰好所需的时间——60 至 120 分钟，在皮肤咨询时决定。</span></p>
+      <div class="story-name">RUBY WEI</div>
+      <div class="story-role">创始人兼创意总监</div>
+    </div>
+    <div class="story-photo">
+      <div class="frame"><img src="/assets/founder.jpg" alt="Ruby Wei，Ilmodo 创始人"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services" class="alt rv">
+  <div class="two">
+    <div>
+      <h2 class="svc-head serif">我们的服务</h2>
+      <p class="svc-claim">了解我们的各项服务，助您自信从容地迈向下一站，无论去往何处。</p>
+    </div>
+    <div class="acc" id="svc-acc">
+      <div class="acc-item">
+        <button class="acc-btn"><span>il momento：重要场合面部护理</span><span class="chev"></span></button>
+        <div class="acc-panel"><div class="acc-panel-in">
+          <div class="price">$225 &nbsp;|&nbsp; 1–2 小时</div>
+          <p>为婚礼、发布会、同学聚会、拍摄，以及每一个重要的商务场合而准备。专为必须在特定日期呈现最佳状态的肌肤而设计。建议提前 3–7 天预约。</p>
+          <div class="acc-note">10 英里内免车费 &middot; 更远距离收费见下方</div>
+        </div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn"><span>il ritmo：定期护肤</span><span class="chev"></span></button>
+        <div class="acc-panel"><div class="acc-panel-in">
+          <div class="price">$200 &nbsp;|&nbsp; 1–2 小时</div>
+          <p>肌肤之美，贵在坚持。每月一次护理，每次都根据肌肤当下的状态调整。</p>
+          <div class="acc-note">10 英里内免车费 &middot; 更远距离收费见下方</div>
+        </div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn"><span>il modo：年度会员</span><span class="chev"></span></button>
+        <div class="acc-panel"><div class="acc-panel-in">
+          <div class="price">$2,000 / 年 &nbsp;|&nbsp; 每月一次面部护理，全年不间断</div>
+          <p>与肌肤的一年之约。全年十二次面部护理，每月一次——十次的价格，十二次的呵护。时长依旧当天决定——始终是 60 至 120 分钟。会员享有优先预约权，35 英里内免车费。献给想让“悠然”成为一种仪式的您。您的肌肤所需，始终如一。</p>
+          <div class="acc-note">优先预约 · 35 英里内免车费</div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:clamp(34px,5vh,64px)"><a class="btn book" href="#book">立即预约</a></div>
+</section>
+
+<!-- ============ GIFT CARDS ============ -->
+<section id="gift" class="rv">
+  <span class="eyebrow serif">礼赠</span>
+  <div class="two">
+    <div>
+      <p class="svc-claim">一份从容的呵护，把您的爱，送给最值得的那个人。</p>
+    </div>
+    <div class="body">
+      <div class="gift-grid">
+        <a class="gift-card" href="https://app.squareup.com/gift/MLK4PQ53D5S4N/order" target="_blank" rel="noopener">
+          <span class="gc-mark">ILMODO</span>
+          <span><span class="gc-amt">$200</span><span class="gc-what">il ritmo &middot; 一次面部护理</span></span>
+        </a>
+        <a class="gift-card" href="https://app.squareup.com/gift/MLK4PQ53D5S4N/order" target="_blank" rel="noopener">
+          <span class="gc-mark">ILMODO</span>
+          <span><span class="gc-amt">$225</span><span class="gc-what">il momento &middot; 重要场合面部护理</span></span>
+        </a>
+        <a class="gift-card" href="https://app.squareup.com/gift/MLK4PQ53D5S4N/order" target="_blank" rel="noopener">
+          <span class="gc-mark">ILMODO</span>
+          <span><span class="gc-amt">$2,000</span><span class="gc-what">il modo &middot; 一整年的面部护理</span></span>
+        </a>
+      </div>
+      <p class="gift-note">可通过电子邮件或短信，在您指定的日期送达。余额永不过期，结账时也可选择其他金额。</p>
+      <p style="margin-top:22px"><a class="btn" href="https://app.squareup.com/gift/MLK4PQ53D5S4N/order" target="_blank" rel="noopener">赠送礼品卡</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ METHOD ============ -->
+<section id="method" class="rv">
+  <span class="eyebrow serif">护理之道</span>
+  <p class="lede" style="max-width:52ch;margin-bottom:clamp(34px,5vh,60px)">每一次 Ilmodo 面部护理，都由以下手法组合而成，依您当天的肌肤状态挑选——从不套用固定流程。</p>
+  <div class="mod-list">
+
+    <div class="mod">
+      <h3>离子皂化清洁<small>Disincrustation · 毛囊深层清洁</small></h3>
+      <p>利用反向直流电（Galvanic）将毛囊内硬化的皮脂皂化。先软化堵塞物，再进行清理，粉刺得以自然浮出，而非被强行挤出。正是这一步，让深层毛囊清洁变得舒适，而非对肌肤的创伤。</p>
+    </div>
+
+    <div class="mod">
+      <h3>超声波铲皮<small>Ultrasound Blade · 疏通毛孔</small></h3>
+      <p>一把高频振动的不锈钢铲头，借助声波与水，将污垢、软化的皮脂和老废角质从毛囊中带出。无需颗粒磨砂，也无需反复揉搓，即可疏通、净化毛孔。</p>
+    </div>
+
+    <div class="mod">
+      <h3>化学焕肤<small>Chemical Peels · 焕新肤质</small></h3>
+      <p>以酸类溶解角质形成细胞之间的桥粒连接，让老废细胞自然脱落，而非被物理磨除。它能使角质层变薄、加速细胞更新、疏通毛囊，并为后续护理的吸收打开通道。可淡化色沉、均匀肤色；在合适的深度下，还能促进胶原蛋白生成，同时舒缓炎症。浓度依据您当天的肌肤屏障状态而定，而非照搬固定菜单。</p>
+    </div>
+
+    <div class="mod">
+      <h3>直接高频电疗<small>Direct High Frequency · 杀菌</small></h3>
+      <p>将玻璃电极在肌肤表面滑过，于肤表产生臭氧，对细菌起到杀菌作用。用于清理粉刺之后及活跃痘痘处——让刚刚打开的毛孔，不会成为下一个需要处理的问题。</p>
+    </div>
+
+    <div class="mod">
+      <h3>离子导入<small>Iontophoresis · 真皮层补水</small></h3>
+      <p>以低强度直流电，将水溶性活性成分推送穿过角质层、进入真皮层——这是单纯涂抹无法抵达的深度。它改善的是真皮层缺水，而非表面干燥：也就是“缺水”与“缺油”的区别。</p>
+    </div>
+
+    <div class="mod">
+      <h3>超声波护理<small>Ultrasound · 平滑 · 塑形</small></h3>
+      <p>将高频机械振动传入组织，短暂地让肌肤饱满、表面平滑，淡化细纹的外观，带来轻微的提拉与轮廓感。效果真实，但属暂时性——正因如此，我们把它安排在重要场合的那一周。</p>
+    </div>
+
+    <div class="mod">
+      <h3>微电流<small>Microcurrent · 紧致 · 提拉</small></h3>
+      <p>低强度电流作用于肌肤之下的肌肉，而非肌肤表面——重新训练肌肉张力，紧致提拉；随着轮廓回归，细纹也随之柔和。其效果具有累积性：需要一个疗程逐步建立，而非一次见效。</p>
+    </div>
+
+    <div class="mod">
+      <h3>淋巴引流<small>Lymphatic Drainage · 消肿</small></h3>
+      <p>缓慢而有节奏的手法，将停滞的淋巴液从面部与颈部引流出去。疏通淤堵是根本；随之而来的血液循环提升与肌肤含氧量增加，是看得见的效果。浮肿消退，下颌线与眼周重现清晰轮廓。</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ WHAT TO EXPECT ============ -->
+<section class="alt rv">
+  <span class="eyebrow serif">服务流程</span>
+  <div class="steps">
+    <div class="step">
+      <div class="num">01</div>
+      <h3>咨询</h3>
+      <p>我们从解读您的肌肤开始——看它今天的状态，而不是上个月的样子。这次解读决定护理的时长与所用的手法。一切都不是预先设定的。</p>
+      <p style="margin-top:14px">首次到访前，请先<a href='/zh/skin-profile' style='color:var(--red);border-bottom:1px solid var(--red)'>填写皮肤问卷</a>，我们便能从您肌肤的过往经历出发。</p>
+    </div>
+    <div class="step">
+      <div class="num">02</div>
+      <h3>预约</h3>
+      <p>在线预约时，请告诉我们您希望在哪里进行护理：由我们上门，或由您前来我们的工作室。如由我们上门，车费将按您填写的地址计算。</p>
+    </div>
+    <div class="step">
+      <div class="num">03</div>
+      <h3>护理时光</h3>
+      <p>如由我们上门，我们会带齐一切：护理床、床品、工具与产品。您只需准备一个房间和一个电源插座。大约 60 到 120 分钟后，您起身。护理过程中绝不推销，从来不会。</p>
+      <p style="margin-top:14px">不方便在家中进行？请发短信至 <a href="tel:+18326746132" style="color:var(--red);border-bottom:1px solid var(--red);white-space:nowrap">832-674-6132</a>，我们会把工作室地址发给您。</p>
+    </div>
+    <div class="step">
+      <div class="num">04</div>
+      <h3>护理之后</h3>
+      <p>我们会留给您一份简短而坦诚的居家护理方案——该用什么、该停用什么、何时再来。全部写下，您不必事后费力回想。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICE AREA ============ -->
+<section id="area" class="rv">
+  <span class="eyebrow serif">服务范围</span>
+  <div class="area-big">休斯顿，<br>及周边 40 英里。</div>
+  <div class="area-grid">
+    <div>
+      <h4>车费（按距离）</h4>
+      <table class="fees">
+        <tr><td>10 英里以内</td><td>免费</td></tr>
+        <tr><td>10&ndash;20 英里</td><td>$25</td></tr>
+        <tr><td>20&ndash;30 英里</td><td>$50</td></tr>
+        <tr><td>30&ndash;40 英里</td><td>$75</td></tr>
+        <tr><td>40 英里以上</td><td>先报价</td></tr>
+      </table>
+      <p style="margin-top:12px">按预约时填写的地址计算，计入最终账单。绝无意外费用。</p>
+    </div>
+    <div>
+      <h4>会员免车费</h4>
+      <p>35 英里范围内一律免车费——这是会员权益的一部分，同时享有优先预约。Inner Loop、Heights、Montrose、River Oaks、Memorial、Bellaire、West U、Midtown、EaDo、Katy、Sugar Land（糖城）、The Woodlands，以及其间的每一处。</p>
+    </div>
+    <div>
+      <h4>您需要准备的</h4>
+      <p>一个能放下护理床的房间、一个电源插座，以及附近有洗手池。就这些。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COLLABORATIONS ============ -->
+<section id="collaborate" class="alt rv">
+  <span class="eyebrow serif">护理室之外</span>
+  <div class="two">
+    <div>
+      <p class="svc-claim">Ilmodo 不止于单次预约，我很乐意与您聊聊。</p>
+    </div>
+    <div class="body">
+      <div class="collab">
+        <h4>活动与婚礼</h4>
+        <p>新娘团、发布会、媒体日、拍摄。以活动日期倒推安排护理节奏，可为一人服务，也可照顾整个团队。</p>
+      </div>
+      <div class="collab">
+        <h4>企业健康计划</h4>
+        <p>为那些总被要求照顾好自己、却从未被给予时间的团队而设。上门服务，定期进行，围绕您们的日程安排。</p>
+      </div>
+      <div class="collab">
+        <h4>出行服务：美国国内与海外</h4>
+        <p>我会因工作出行。如果您需要 Ilmodo 前往美国其他城市，甚至海外，我们值得好好聊一聊。</p>
+      </div>
+      <p style="margin-top:26px"><a class="btn" href="#book-anchor">开始洽谈</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="alt rv">
+  <div class="faq">
+    <span class="eyebrow serif">常见问题</span>
+    <div class="acc" id="faq-acc">
+      <div class="acc-item">
+        <button class="acc-btn"><span>我需要准备什么？</span><span class="chev"></span></button>
+        <div class="acc-panel"><div class="acc-panel-in"><p>一个约 2 米 × 2 米的空旷空间、一个电源插座，以及附近有洗手池。护理床、床品、工具、产品和毛巾都由我们带来。如果您有喜欢的歌单，也可以提前准备好。</p></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn"><span>为什么时长不固定？</span><span class="chev"></span></button>
+        <div class="acc-panel"><div class="acc-panel-in"><p>因为肌肤不是一成不变的。固定时段会迫使护理迁就时钟。我们先解读您的肌肤，再决定今天是 60 分钟还是 120 分钟。无论哪种，收费相同。</p></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn"><span>敏感或易反应肌肤可以做吗？</span><span class="chev"></span></button>
+        <div class="acc-panel"><div class="acc-panel-in"><p>可以——正因为肌肤敏感，我们的流程才从不预设。易反应肌肤通常会采用淋巴引流、补水和屏障修护，而非酸类或清理粉刺。请在咨询时告诉我们，并带上您曾经反应过的产品或成分清单。</p></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn"><span>重要场合前应该预约吗？</span><span class="chev"></span></button>
+        <div class="acc-panel"><div class="acc-panel-in"><p>提前三到七天是最佳时间。这样既有足够时间让泛红消退，也能让补水效果充分显现。</p></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn"><span>车费如何计算？</span><span class="chev"></span></button>
+        <div class="acc-panel"><div class="acc-panel-in"><p>10 英里内免费。超出后，10–20 英里收 $25，20–30 英里收 $50，30–40 英里收 $75；40 英里以上，我们会在确认预约前先报价。费用按您预约时填写的地址计算，并计入最终账单，绝不会有您意料之外的收费。会员在 35 英里内完全免车费。</p></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn"><span>取消政策是什么？</span><span class="chev"></span></button>
+        <div class="acc-panel"><div class="acc-panel-in"><p>预约需支付 $75 定金，可抵扣护理费用。提前至少 24 小时改期或取消，定金可顺延或全额退还。24 小时内取消或未到场，定金不予退还——因为我们是上门服务，那个时段无法在短时间内另作安排。如遇紧急情况，我们会按紧急情况处理。</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="book-anchor">
+  <div class="foot-top">
+    <div>
+      <div class="foot-word">ILMODO</div>
+      <a class="foot-mail mail-link" href="mailto:rubywei@ilmodobeauty.com">rubywei@ilmodobeauty.com</a>
+      <a class="foot-mail foot-tel" href="tel:+18326746132">832-674-6132</a>
+    </div>
+    <div>
+      <a class="btn" style="background:var(--bone);color:var(--red);border-color:var(--bone)" href="#book" id="foot-book">立即预约</a>
+      <div class="foot-links">
+        <a href="#services">服务</a>
+        <a href="#gift">礼品卡</a>
+        <a href="#method">护理之道</a>
+        <a href="#area">服务范围</a>
+        <a href="#collaborate">合作</a>
+        <a href="#faq">常见问题</a>
+        <a href="https://instagram.com/" target="_blank" rel="noopener" id="ig-link">Instagram</a>
+        <a href='/zh/skin-profile'>皮肤问卷</a>
+        <a href='/zh/referrals'>好友推荐</a>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>Ilmodo — 上门面部护理 · 美国得克萨斯州休斯顿</span>
+    <span>&copy; <span id="yr"></span> Ilmodo</span>
+  </div>
+</footer>
+
+<script>
+/* ====== THE ONE THING TO SWAP: your Square booking link ====== */
+const BOOKING_URL = "https://book.squareup.com/appointments/ne7uq7wif79wxj/location/LHZG1QEM6F4RK/services";
+const INSTAGRAM_URL = "https://instagram.com/ilmodobeauty";
+const CONTACT_EMAIL = "rubywei@ilmodobeauty.com";
+/* ============================================================ */
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+document.querySelectorAll('a.book, #foot-book').forEach(a => {
+  if (BOOKING_URL && BOOKING_URL !== "#book") {
+    a.href = BOOKING_URL; a.target = "_blank"; a.rel = "noopener";
+  } else {
+    // Square link not connected yet — send people to the contact block instead of nowhere.
+    a.href = "#book-anchor";
+  }
+});
+document.getElementById('ig-link').href = INSTAGRAM_URL;
+// only the two places that display the address as text — not buttons with their own label
+document.querySelectorAll('a.mail-link').forEach(a => {
+  a.href = "mailto:" + CONTACT_EMAIL; a.textContent = CONTACT_EMAIL;
+});
+
+/* mobile menu */
+const menu = document.getElementById('mobilemenu');
+const burger = document.getElementById('burger');
+const setMenu = open => {
+  menu.classList.toggle('open', open);
+  burger.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+  document.body.style.overflow = open ? 'hidden' : '';
+};
+burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+document.getElementById('mm-close').addEventListener('click', () => setMenu(false));
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+/* accordions */
+document.querySelectorAll('.acc').forEach(acc => {
+  const items = [...acc.querySelectorAll('.acc-item')];
+  items.forEach((item, i) => {
+    const btn = item.querySelector('.acc-btn');
+    const panel = item.querySelector('.acc-panel');
+    const open = () => { item.classList.add('open'); panel.style.maxHeight = panel.scrollHeight + 'px'; };
+    const close = () => { item.classList.remove('open'); panel.style.maxHeight = '0px'; };
+    btn.addEventListener('click', () => {
+      const wasOpen = item.classList.contains('open');
+      items.forEach(o => { o.classList.remove('open'); o.querySelector('.acc-panel').style.maxHeight = '0px'; });
+      if (!wasOpen) open();
+    });
+    if (i === 0 && acc.id === 'svc-acc') open();
+  });
+});
+window.addEventListener('resize', () => {
+  document.querySelectorAll('.acc-item.open .acc-panel').forEach(p => p.style.maxHeight = p.scrollHeight + 'px');
+});
+
+/* reveal on scroll — with a fail-safe so nothing can ever stay invisible */
+const reveals = [...document.querySelectorAll('.rv')];
+const showIfNear = () => {
+  reveals.forEach(el => {
+    if (el.classList.contains('in')) return;
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight * 0.94 && r.bottom > 0) el.classList.add('in');
+  });
+};
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0, rootMargin: '0px 0px -6% 0px' });
+  reveals.forEach(el => io.observe(el));
+} else {
+  reveals.forEach(el => el.classList.add('in'));
+}
+['scroll','resize','load'].forEach(ev => window.addEventListener(ev, showIfNear, {passive:true}));
+showIfNear();
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) reveals.forEach(el => el.classList.add('in'));
+</script>
+<script>document.querySelectorAll('[data-setlang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('ilmodo-lang',a.getAttribute('data-setlang'))}catch(e){}})});</script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>皮肤问卷 — Ilmodo</title>
+<meta name="robots" content="noindex">
+<link rel="alternate" hreflang="en" href="https://ilmodobeauty.com/skin-profile">
+<link rel="alternate" hreflang="zh-Hans" href="https://ilmodobeauty.com/zh/skin-profile">
+<link rel="alternate" hreflang="x-default" href="https://ilmodobeauty.com/skin-profile">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#B0132B; --red-soft:rgba(176,19,43,.30);
+  --bone:#F4F1EC; --ink:#1E1A17; --rule:rgba(30,26,23,.18);
+  --pad:clamp(20px,5vw,84px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bone);color:var(--ink);font-family:'Inter',-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC','Helvetica Neue',Arial,sans-serif;font-weight:300;line-height:1.55}
+a{color:var(--red)}
+
+header{
+  position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;
+  gap:16px;padding:14px var(--pad);background:rgba(244,241,236,.92);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(30,26,23,.08);
+}
+.mark{display:block;background:var(--red);color:#fff;padding:9px 20px 8px;text-align:center;line-height:1;text-decoration:none}
+.mark .m1{font-family:'Cormorant Garamond','Noto Serif SC',serif;font-size:20px;letter-spacing:.30em;padding-left:.30em}
+.mark .m2{font-size:8px;letter-spacing:.34em;margin-top:5px;padding-left:.34em;opacity:.92}
+
+.wrap{max-width:780px;margin:0 auto;padding:clamp(36px,6vh,72px) var(--pad) 140px}
+h1{font-family:'Cormorant Garamond','Noto Serif SC',serif;font-weight:400;font-size:clamp(38px,7vw,80px);line-height:.95;color:var(--red);letter-spacing:-.01em}
+.sub{font-size:clamp(16px,1.4vw,19px);margin-top:18px;max-width:56ch}
+.note{margin-top:12px;font-size:14px;color:#5A524C;max-width:58ch}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--red);color:#fff;border:1px solid var(--red);font-size:13px;letter-spacing:.13em;
+  text-transform:uppercase;padding:15px 30px;cursor:pointer;font-family:inherit;
+  transition:background .3s,color .3s;text-decoration:none;
+}
+.btn:hover{background:transparent;color:var(--red)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.small{padding:9px 16px;font-size:11.5px;letter-spacing:.1em}
+.btn.ghost{background:transparent;color:var(--red)}
+.btn.ghost:hover{background:var(--red);color:#fff}
+
+fieldset{border:0;margin-top:clamp(34px,5vh,56px)}
+legend{
+  font-family:'Cormorant Garamond','Noto Serif SC',serif;font-style:italic;font-size:clamp(23px,2.4vw,33px);
+  color:var(--red);border-bottom:1px solid var(--red);padding-bottom:3px;margin-bottom:24px;
+}
+label.lb{display:block;font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:var(--red);margin-bottom:7px;font-weight:500}
+.hint{font-size:13.5px;color:#6B625C;margin:-2px 0 9px;line-height:1.5}
+input[type=text],input[type=tel],input[type=email],input[type=date],select,textarea{
+  width:100%;background:#fff;border:1px solid var(--rule);padding:13px 14px;
+  font-family:inherit;font-size:16px;font-weight:300;color:var(--ink);border-radius:0;
+}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--red);outline-offset:-1px}
+textarea{min-height:88px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{margin-bottom:22px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:1px solid var(--rule);padding:10px 15px;font-size:14.5px;cursor:pointer;user-select:none;background:#fff;transition:all .2s}
+.chip.on{background:var(--red);color:#fff;border-color:var(--red)}
+.check{display:flex;gap:11px;align-items:flex-start;font-size:15px;cursor:pointer;color:var(--ink)}
+.check input{width:19px;height:19px;accent-color:var(--red);margin-top:2px;flex:0 0 auto}
+
+.bar{
+  position:fixed;left:0;right:0;bottom:0;background:var(--bone);border-top:1px solid var(--rule);
+  padding:14px var(--pad);display:flex;justify-content:space-between;align-items:center;gap:14px;z-index:30;
+}
+.status{font-size:13.5px;color:#6B625C}
+.status.err{color:#A5121A}
+.hidden{display:none!important}
+.privacy{margin-top:30px;font-size:13px;color:#6B625C;border-left:2px solid var(--red-soft);padding-left:14px;line-height:1.6}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* thank you */
+.done h1{margin-bottom:20px}
+.done .sub{font-size:clamp(17px,1.5vw,21px)}
+
+/* language switch */
+.lang{display:flex;align-items:center;gap:7px;font-family:'Inter',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:12px;letter-spacing:.08em;white-space:nowrap;line-height:1}
+.lang a{color:rgba(30,26,23,.52);padding:6px 0;text-decoration:none;transition:color .2s}
+.lang a:hover{color:var(--red)}
+.lang a[aria-current]{color:var(--red);font-weight:500}
+.lang .sep{color:rgba(30,26,23,.3)}
+.mobilemenu .mm-lang{margin-top:24px;font-size:15px;gap:10px}
+.mobilemenu .mm-lang a{font-family:'Inter',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:15px;line-height:1;padding:8px 0;color:rgba(30,26,23,.52)}
+.mobilemenu .mm-lang a[aria-current]{color:var(--red)}
+@media (max-width:760px){.right{gap:12px}.lang{font-size:11.5px;gap:5px}}
+@media (max-width:374px){.right .btn.book{display:none}}
+.hdr-r{display:flex;align-items:center;gap:16px}
+@media (max-width:420px){header{padding:10px 16px;gap:10px}.hdr-r{gap:10px}.btn.small{padding:8px 10px;font-size:10.5px;letter-spacing:.06em}.mark{padding:8px 13px 7px}.mark .m1{font-size:17px}}
+
+/* Chinese typography */
+body{line-height:1.75;letter-spacing:.02em}
+.eyebrow,.story-role,.mobilemenu a.mm-em,.mod h3 small,.it,legend{font-style:normal}
+.hero-type{line-height:1.08;letter-spacing:.04em}
+.lede{line-height:1.6}
+.svc-claim{line-height:1.45;letter-spacing:0}
+.body p,.acc-panel p,.step p,.mod p,.collab p,.area-grid p,.ref-steps li,.ref-terms td{line-height:1.85}
+.mod h3{line-height:1.2;letter-spacing:.02em}
+.area-big{line-height:1.22;letter-spacing:.02em}
+h1,.ref-h1{line-height:1.15;letter-spacing:.02em}
+.mobilemenu a{line-height:1.5}
+.acc-btn{letter-spacing:.01em}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="mark" href="/zh/" aria-label="Ilmodo 首页"><div class="m1">ILMODO</div><div class="m2">MOBILE FACIALS</div></a>
+  <div class="hdr-r"><div class="lang" role="group" aria-label="Language / 语言"><a href="/skin-profile" lang="en" hreflang="en" data-setlang="en">EN</a><span class="sep" aria-hidden="true">|</span><a href="/zh/skin-profile" lang="zh-Hans" hreflang="zh-Hans" data-setlang="zh" aria-current="true">中文</a></div><a class="btn small ghost" href="/zh/">返回网站</a></div>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ THANK YOU ============ -->
+  <section id="done" class="done hidden">
+    <h1>谢谢。</h1>
+    <p class="sub">我们已收到您的问卷。团队会在预约前仔细阅读，让护理方案围绕您的肌肤来制定，而不是到了门口才临时决定。</p>
+    <p class="note">如果在护理前有任何变化——新用药、过敏反应、在别处做了焕肤——当天告诉我们的团队即可，无需重新填写。</p>
+    <p style="margin-top:32px"><a class="btn" href="/zh/">返回网站</a></p>
+  </section>
+
+  <!-- ============ FORM ============ -->
+  <form id="form">
+    <h1>皮肤<br>问卷。</h1>
+    <p class="sub">首次护理前，请告诉我们您的肌肤经历过什么。这能帮助我们决定您的护理时光究竟该如何安排，而不是当天临时猜测。</p>
+    <p class="note">大约三分钟。能答多少答多少——跳过的部分，我们会在当面咨询时补上。</p>
+
+    <!-- honeypot -->
+    <div class="hp"><label>此项请留空<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+
+    <fieldset>
+      <legend>您的信息</legend>
+      <div class="field">
+        <label class="lb" for="full_name">姓名</label>
+        <input type="text" id="full_name" autocomplete="name" required>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label class="lb" for="date_of_birth">出生日期</label>
+          <input type="date" id="date_of_birth">
+        </div>
+        <div class="field">
+          <label class="lb" for="phone">电话</label>
+          <input type="tel" id="phone" autocomplete="tel">
+        </div>
+      </div>
+      <div class="field">
+        <label class="lb" for="email">电子邮箱</label>
+        <div class="hint">以便我们将问卷与您的预约对应起来。</div>
+        <input type="email" id="email" autocomplete="email">
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>病史</legend>
+      <div class="field">
+        <label class="lb">以下情况是否适用于您？</label>
+        <div class="hint">请勾选所有适用项。其中几项会影响哪些护理手法可以安全使用，所以它比看上去更重要。</div>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="field hidden" id="other-wrap">
+        <label class="lb" for="medical_other">请说明“其他”情况</label>
+        <textarea id="medical_other" placeholder="任何我们需要了解的其他情况。"></textarea>
+      </div>
+      <div class="field">
+        <label class="lb" for="current_medication">目前用药</label>
+        <div class="hint">包括处方类活性成分——维A酸类（如 tretinoin）、过去 12 个月内使用的异维A酸（Accutane / 泰尔丝）、抗生素、抗凝血药，以及任何会让肌肤对光更敏感的药物。</div>
+        <textarea id="current_medication"></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>护理与治疗</legend>
+      <div class="field">
+        <label class="lb" for="current_treatments">目前的治疗</label>
+        <div class="hint">目前正在进行的任何项目——焕肤疗程、激光、注射类项目、皮肤科治疗。</div>
+        <textarea id="current_treatments"></textarea>
+      </div>
+      <div class="field">
+        <label class="lb" for="previous_treatments">过往治疗</label>
+        <div class="hint">您之前做过什么、大约在什么时候，以及肌肤的反应如何。</div>
+        <textarea id="previous_treatments"></textarea>
+      </div>
+      <div class="field">
+        <label class="lb" for="products_used">正在使用的产品</label>
+        <div class="hint">早晚都算。写品牌名即可——或者当天带一张护肤品架的照片。</div>
+        <textarea id="products_used"></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>您的肌肤</legend>
+      <div class="field">
+        <label class="lb" for="diet_fluids">饮食习惯与饮水量</label>
+        <div class="hint">大致描述您的饮食方式和每天的饮水量。缺水往往最先在肌肤上显现。</div>
+        <textarea id="diet_fluids"></textarea>
+      </div>
+      <div class="field">
+        <label class="lb" for="skin_type">肤质（如果您知道）</label>
+        <select id="skin_type">
+          <option value="">请选择</option>
+          <option value="Oily">油性</option>
+          <option value="Combination">混合性</option>
+          <option value="Normal / balanced">中性 / 平衡</option>
+          <option value="Dry">干性</option>
+          <option value="Sensitive / reactive">敏感 / 易反应</option>
+          <option value="Honestly not sure">说实话不太确定</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="lb" for="concerns">想改善的问题</label>
+        <div class="hint">一直困扰您的是什么、您已经尝试过什么、您希望达到怎样的效果。</div>
+        <textarea id="concerns" style="min-height:120px"></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>最后一项</legend>
+      <div class="field">
+        <label class="check"><input type="checkbox" id="consent_accurate" required>
+          <span>据我所知，以上信息均属实；如在预约前有任何变化，我会告知团队。</span></label>
+      </div>
+    </fieldset>
+
+    <p class="privacy">您在此填写的内容只会直接交给我们的团队，不会流向其他任何地方。所有信息均加密存储，绝不出售或分享，也不会用于广告。如需删除，请发送邮件至 <a href="mailto:rubywei@ilmodobeauty.com">rubywei@ilmodobeauty.com</a>，我们将在 24 小时内删除。</p>
+  </form>
+</div>
+
+<div class="bar" id="bar">
+  <span class="status" id="status">尚未提交。</span>
+  <button class="btn" id="submit" form="form" type="submit">提交问卷</button>
+</div>
+
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const SUPABASE_URL = 'https://qghjthnmokoynqqsdvfi.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_cOHLeqF4xaDLkuCURZZ8iQ_8pPWIzAa';
+const sb = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false } });
+
+const CONDITIONS = [
+  'Heart disease','Blood pressure abnormality','Epilepsy','Skin disorders','Smoking',
+  'Fillers / Botox / thread lift','Medical peels','Metal plates or pins','Diabetes',
+  'Allergies','Pregnancy','Laser','Other'
+];
+const ZH = {'Heart disease':'心脏病','Blood pressure abnormality':'血压异常','Epilepsy':'癫痫','Skin disorders':'皮肤疾病','Smoking':'吸烟','Fillers / Botox / thread lift':'填充剂 / 肉毒素 / 线雕','Medical peels':'医美焕肤','Metal plates or pins':'体内金属板或钢钉','Diabetes':'糖尿病','Allergies':'过敏','Pregnancy':'怀孕','Laser':'激光治疗','Other':'其他'};
+
+const $ = id => document.getElementById(id);
+const TEXT_FIELDS = ['full_name','phone','email','medical_other','current_medication',
+  'current_treatments','previous_treatments','products_used','diet_fluids','skin_type','concerns'];
+
+// build condition chips
+const chipBox = $('chips');
+CONDITIONS.forEach(c => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'chip'; b.textContent = ZH[c] || c; b.dataset.v = c;
+  b.setAttribute('aria-pressed','false');
+  b.addEventListener('click', () => {
+    b.classList.toggle('on');
+    b.setAttribute('aria-pressed', b.classList.contains('on') ? 'true' : 'false');
+    if (c === 'Other') $('other-wrap').classList.toggle('hidden', !b.classList.contains('on'));
+  });
+  chipBox.appendChild(b);
+});
+const getChips = () => [...chipBox.querySelectorAll('.chip.on')].map(b => b.dataset.v);
+
+const status = (msg, kind='') => { const el = $('status'); el.textContent = msg; el.className = 'status ' + kind; };
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  if ($('website').value) return;                 // bot trap
+  if (!$('full_name').value.trim()) { status('请先填写姓名，我们才能提交。', 'err'); $('full_name').focus(); return; }
+  if (!$('consent_accurate').checked) { status('请勾选底部的确认项。', 'err'); return; }
+
+  $('submit').disabled = true; status('提交中…');
+
+  const row = {
+    medical_history: getChips(),
+    date_of_birth: $('date_of_birth').value || null,
+    consent_accurate: true
+  };
+  TEXT_FIELDS.forEach(f => { const v = $(f).value.trim(); row[f] = v === '' ? null : v; });
+
+  const { error } = await sb.from('intake_forms').insert(row);
+
+  if (error) {
+    $('submit').disabled = false;
+    status('提交失败：' + error.message + '。请重试，或发送邮件至 rubywei@ilmodobeauty.com。', 'err');
+    return;
+  }
+  $('form').classList.add('hidden');
+  $('bar').classList.add('hidden');
+  $('done').classList.remove('hidden');
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+</script>
+<script>document.querySelectorAll('[data-setlang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('ilmodo-lang',a.getAttribute('data-setlang'))}catch(e){}})});</script>
+</body>
+</html>
