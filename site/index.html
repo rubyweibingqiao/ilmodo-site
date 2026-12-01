@@ -8,6 +8,10 @@
 <meta property="og:title" content="Ilmodo — Mobile Facials, Houston">
 <meta property="og:description" content="Unhurried skincare. We come to you.">
 <meta property="og:type" content="website">
+<link rel="alternate" hreflang="en" href="https://ilmodobeauty.com/">
+<link rel="alternate" hreflang="zh-Hans" href="https://ilmodobeauty.com/zh/">
+<link rel="alternate" hreflang="x-default" href="https://ilmodobeauty.com/">
+<script>try{if(localStorage.getItem('ilmodo-lang')==='zh'){location.replace('/zh/'+location.hash)}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
@@ -158,7 +162,8 @@ section{padding:clamp(70px,11vh,150px) var(--pad);position:relative;scroll-margi
 .mod p{font-size:clamp(14.5px,1.05vw,17px);line-height:1.6;padding-top:.5em}
 
 /* steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,4vw,64px)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(22px,3vw,52px)}
+@media (max-width:1280px){.steps{grid-template-columns:repeat(2,1fr);row-gap:clamp(34px,5vh,56px)}}
 .step .num{font-family:'Cormorant Garamond',serif;font-size:clamp(46px,5.4vw,86px);color:var(--red-soft);line-height:.9}
 .step h3{font-size:clamp(18px,1.5vw,24px);font-weight:400;margin:10px 0 12px;letter-spacing:-.01em}
 .step p{font-size:15.5px;line-height:1.6}
@@ -229,7 +234,7 @@ footer a:hover{opacity:.65}
 }
 
 /* gift cards */
-.gift-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+.gift-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:28px}
 .gift-card{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1.586/1;padding:16px 18px;background:var(--red);color:var(--bone);border-radius:7px;text-decoration:none;box-shadow:0 1px 0 rgba(0,0,0,.04);transition:transform .25s ease,box-shadow .25s ease}
 .gift-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(124,12,30,.22)}
 .gc-mark{font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:.32em}
@@ -241,6 +246,18 @@ footer a:hover{opacity:.65}
 /* nav fit: 6 links */
 @media (max-width:1399px){nav.left{gap:16px;font-size:12px}}
 @media (max-width:1240px){nav.left{display:none}.burger{display:flex}}
+
+/* language switch */
+.lang{display:flex;align-items:center;gap:7px;font-family:'Inter',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:12px;letter-spacing:.08em;white-space:nowrap;line-height:1}
+.lang a{color:rgba(30,26,23,.52);padding:6px 0;text-decoration:none;transition:color .2s}
+.lang a:hover{color:var(--red)}
+.lang a[aria-current]{color:var(--red);font-weight:500}
+.lang .sep{color:rgba(30,26,23,.3)}
+.mobilemenu .mm-lang{margin-top:24px;font-size:15px;gap:10px}
+.mobilemenu .mm-lang a{font-family:'Inter',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:15px;line-height:1;padding:8px 0;color:rgba(30,26,23,.52)}
+.mobilemenu .mm-lang a[aria-current]{color:var(--red)}
+@media (max-width:760px){.right{gap:12px}.lang{font-size:11.5px;gap:5px}}
+@media (max-width:374px){.right .btn.book{display:none}}
 </style>
 </head>
 <body>
@@ -259,6 +276,7 @@ footer a:hover{opacity:.65}
     <div class="m2">MOBILE FACIALS</div>
   </a>
   <div class="right">
+    <div class="lang" role="group" aria-label="Language / 语言"><a href="/" lang="en" hreflang="en" data-setlang="en" aria-current="true">EN</a><span class="sep" aria-hidden="true">|</span><a href="/zh/" lang="zh-Hans" hreflang="zh-Hans" data-setlang="zh">中文</a></div>
     <a class="btn book" href="#book">Book Now</a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobilemenu">
       <span></span><span></span><span></span>
@@ -278,6 +296,7 @@ footer a:hover{opacity:.65}
   <a class='mm-em' href='/skin-profile'>Skin Intake Form</a>
   <a href='/referrals'>Referrals</a>
   <a class="btn book mm-book" href="#book">Book Now</a>
+  <div class="lang mm-lang" role="group" aria-label="Language / 语言"><a href="/" lang="en" hreflang="en" data-setlang="en" aria-current="true">EN</a><span class="sep" aria-hidden="true">|</span><a href="/zh/" lang="zh-Hans" hreflang="zh-Hans" data-setlang="zh">中文</a></div>
 </nav>
 
 <a class="bookbar book" href="#book">Book Now</a>
@@ -293,7 +312,7 @@ footer a:hover{opacity:.65}
     </div>
   </div>
   <div class="hero-sub">
-    <p>A mobile facial studio in Houston. We come to you, and we give your skin exactly the time it needs that day — 60 to 120 minutes.</p>
+    <p>A mobile facial studio in Houston. We come to you, and we give your skin exactly the time it needs that day — 60 to 120 minutes. Prefer to come to us? Our private studio is open by appointment only, booked online in advance.</p>
     <div class="hero-cta">
       <a class="btn book" href="#book">Book Now</a>
       <a class="btn ghost" href="#services">See Services</a>
@@ -359,7 +378,7 @@ footer a:hover{opacity:.65}
   <span class="eyebrow serif">The Gift</span>
   <div class="two">
     <div>
-      <p class="svc-claim">Unhurried care, for someone who would never book it for themselves.</p>
+      <p class="svc-claim">Unhurried care, for the one who deserves it most.</p>
     </div>
     <div class="body">
       <div class="gift-grid">
@@ -443,11 +462,17 @@ footer a:hover{opacity:.65}
     </div>
     <div class="step">
       <div class="num">02</div>
-      <h3>The hour</h3>
-      <p>We arrive with everything: table, linens, tools, products. You need a room and an outlet. Somewhere between 60 and 120 minutes later, you get up. No upselling mid-treatment, ever.</p>
+      <h3>Your booking</h3>
+      <p>Book online, and tell us where you'd like your facial: we come to you, or you come to us. If we're coming to you, the address you give sets the travel fee.</p>
     </div>
     <div class="step">
       <div class="num">03</div>
+      <h3>The hour</h3>
+      <p>If we're coming to you, we arrive with everything: table, linens, tools, products. You need a room and an outlet. Somewhere between 60 and 120 minutes later, you get up. No upselling mid-treatment, ever.</p>
+      <p style="margin-top:14px">Rather not host at home? Text us at <a href="tel:+18326746132" style="color:var(--red);border-bottom:1px solid var(--red);white-space:nowrap">832-674-6132</a> and we'll send you the studio address.</p>
+    </div>
+    <div class="step">
+      <div class="num">04</div>
       <h3>After</h3>
       <p>You leave with a short, honest home-care plan — what to use, what to stop using, and when to come back. Written down, so you're not trying to remember it later.</p>
     </div>
@@ -647,5 +672,6 @@ if ('IntersectionObserver' in window) {
 showIfNear();
 if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) reveals.forEach(el => el.classList.add('in'));
 </script>
+<script>document.querySelectorAll('[data-setlang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('ilmodo-lang',a.getAttribute('data-setlang'))}catch(e){}})});</script>
 </body>
 </html>

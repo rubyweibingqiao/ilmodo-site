@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Skin Intake Form — Ilmodo</title>
 <meta name="robots" content="noindex">
+<link rel="alternate" hreflang="en" href="https://ilmodobeauty.com/skin-profile">
+<link rel="alternate" hreflang="zh-Hans" href="https://ilmodobeauty.com/zh/skin-profile">
+<link rel="alternate" hreflang="x-default" href="https://ilmodobeauty.com/skin-profile">
+<script>try{if(localStorage.getItem('ilmodo-lang')==='zh'){location.replace('/zh/skin-profile'+location.hash)}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
@@ -80,13 +84,27 @@ textarea{min-height:88px;resize:vertical}
 /* thank you */
 .done h1{margin-bottom:20px}
 .done .sub{font-size:clamp(17px,1.5vw,21px)}
+
+/* language switch */
+.lang{display:flex;align-items:center;gap:7px;font-family:'Inter',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:12px;letter-spacing:.08em;white-space:nowrap;line-height:1}
+.lang a{color:rgba(30,26,23,.52);padding:6px 0;text-decoration:none;transition:color .2s}
+.lang a:hover{color:var(--red)}
+.lang a[aria-current]{color:var(--red);font-weight:500}
+.lang .sep{color:rgba(30,26,23,.3)}
+.mobilemenu .mm-lang{margin-top:24px;font-size:15px;gap:10px}
+.mobilemenu .mm-lang a{font-family:'Inter',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:15px;line-height:1;padding:8px 0;color:rgba(30,26,23,.52)}
+.mobilemenu .mm-lang a[aria-current]{color:var(--red)}
+@media (max-width:760px){.right{gap:12px}.lang{font-size:11.5px;gap:5px}}
+@media (max-width:374px){.right .btn.book{display:none}}
+.hdr-r{display:flex;align-items:center;gap:16px}
+@media (max-width:420px){header{padding:10px 16px;gap:10px}.hdr-r{gap:10px}.btn.small{padding:8px 10px;font-size:10.5px;letter-spacing:.06em}.mark{padding:8px 13px 7px}.mark .m1{font-size:17px}}
 </style>
 </head>
 <body>
 
 <header>
   <a class="mark" href="/"><div class="m1">ILMODO</div><div class="m2">MOBILE FACIALS</div></a>
-  <a class="btn small ghost" href="/">Back to site</a>
+  <div class="hdr-r"><div class="lang" role="group" aria-label="Language / 语言"><a href="/skin-profile" lang="en" hreflang="en" data-setlang="en" aria-current="true">EN</a><span class="sep" aria-hidden="true">|</span><a href="/zh/skin-profile" lang="zh-Hans" hreflang="zh-Hans" data-setlang="zh">中文</a></div><a class="btn small ghost" href="/">Back to site</a></div>
 </header>
 
 <div class="wrap">
@@ -273,5 +291,6 @@ $('form').addEventListener('submit', async e => {
   window.scrollTo({top:0, behavior:'smooth'});
 });
 </script>
+<script>document.querySelectorAll('[data-setlang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('ilmodo-lang',a.getAttribute('data-setlang'))}catch(e){}})});</script>
 </body>
 </html>
